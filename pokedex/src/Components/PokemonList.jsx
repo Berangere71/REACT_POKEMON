@@ -10,6 +10,7 @@ export function PokemonList ({pokemons}) {
         <div className='PokemonList'>
         {pokemons.map(pokemon=>(
             <Pokemon
+            key={pokemon.id}
           
             id={pokemon.id}
             name={pokemon.name}

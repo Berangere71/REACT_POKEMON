@@ -1,23 +1,50 @@
-import React from 'react';
-import { Pokemon } from './Pokemon';
+import React, { useEffect, useState } from 'react';
+//import { Pokemon } from './Pokemon';
 
 
+export default function PokemonDetail({ pokemon }) {
+    console.log(pokemon);
+    const [currentPokemon, setCurrentPokemon] = useState(pokemon);
 
+    useEffect(() => {
+        setCurrentPokemon(pokemon);
+    }, [pokemon]);
 
-export default function PokemonDetail({ currentPokemon, onClickEvolution }) {
+    // Vérification si currentPokemon existe avant de mapper
+    if (!currentPokemon || !currentPokemon.apiTypes) {
+        return <div>Sélectionnez un Pokémon</div>;
+    }
+
+    const types = currentPokemon.apiTypes.map((type) => (
+        <img src={type.image} key={type.name} alt={type.name} />
+    ));
+
     return (
-        <div className="PokemonDetail">
-            {currentPokemon ? (
-                <div className='Card'>
-                    <h1>{currentPokemon.name}</h1>
-                    <img src={currentPokemon.sprites.front_default} alt={currentPokemon.name} />
-                    <p>ID: {currentPokemon.id}</p>
-                    <p>Types: {currentPokemon.types.map(type => type.type.name).join(', ')}</p>
-                    <button onClick={onClickEvolution}>Voir les évolutions</button>
+        <div>
+            <div className="PokemonDetail">
+                <p>id: {currentPokemon.id}</p>
+                <img src={currentPokemon.image} alt={currentPokemon.name} />
+                <h1>{currentPokemon.name}</h1>
+                <p>Types</p>
+                <div className="Types">
+                    {types}
                 </div>
-            ) : (
-                <p>Aucun Pokémon sélectionné.</p>
-            )}
+            </div>
+            <div className='Evolution'>
+               
+                {currentPokemon.apiEvolutions && currentPokemon.apiEvolutions.map((evo) => (
+                    <div key={evo.pokedexId}>
+                        <p>{evo.pokedexId}</p>
+                        <p>{evo.name}</p>
+                        <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${evo.pokedexId}.png`} alt={evo.name} />
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }
+
+
+
+
+

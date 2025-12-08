@@ -6,31 +6,35 @@ import PokemonDetail from './PokemonDetail';
 
 export default function App() {
     const [pokemons, setPokemons] = useState([]);
-    const [currentPokemon, setCurrentPokemon] = useState(null);
-    const [pokemonEvolution, setPokemonEvolution] = useState([]);
-    const [search, setSearch] = useState('');
-    const [pokemonsDetail, setPokemonsDetail] = useState([]);
-
-    useEffect(() => {
+    const [pokemonDetail, setPokemonDetail] = useState([]);
+   
+     useEffect(() => {
         fetch("https://pokebuildapi.fr/api/v1/pokemon/limit/100")
             .then(res => res.json())
             .then(fetched => {
                 setPokemons(fetched);
-                setPokemonEvolution(fetched);
-                setCurrentPokemon(fetched[0] || null);
+                setPokemonDetail(fetched[0])//
             });
+            console.log(pokemons)
 
     }, []);
+
+    function handleSearch ([pokemon]){
+        setPokemonDetail (pokemon);
+    }
 
     return (
         <div>
             <SearchBar
-                search={search} />
-            <PokemonDetail
-                pokemon={currentPokemon} evolution={pokemonEvolution} />
+                OnSearchPokemon={handleSearch} />
+            <PokemonDetail 
+                pokemon={pokemonDetail}
+                
+            />
             <PokemonList
                 pokemons={pokemons}
             />
         </div>
+        
     );
 }
